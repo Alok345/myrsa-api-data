@@ -13,9 +13,18 @@ import {
     Zap,
     LayoutGrid,
     Bookmark,
-    MessageSquare
+    MessageSquare,
+    ArrowUpDown,
+    ArrowUp,
+    ArrowDown
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const SORT_OPTIONS = [
+    { value: 'time', label: 'Time' },
+    { value: 'score', label: 'Score' },
+    { value: 'comments', label: 'Comments' },
+];
 
 export default function Home() {
     const [stories, setStories] = useState([]);
@@ -23,12 +32,14 @@ export default function Home() {
     const [page, setPage] = useState(1);
     const [search, setSearch] = useState('');
     const [totalCount, setTotalCount] = useState(0);
+    const [sortBy, setSortBy] = useState('time');
+    const [sortOrder, setSortOrder] = useState('desc');
     const limit = 10;
 
     const loadStories = useCallback(async () => {
         setLoading(true);
         try {
-            const data = await fetchStories(page, search, limit);
+            const data = await fetchStories(page, search, limit, sortBy, sortOrder);
             setStories(data.stories);
             setTotalCount(data.totalCount);
         } catch (error) {
@@ -36,7 +47,7 @@ export default function Home() {
         } finally {
             setLoading(false);
         }
-    }, [page, search, limit]);
+    }, [page, search, limit, sortBy, sortOrder]);
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -46,6 +57,8 @@ export default function Home() {
     }, [loadStories]);
 
     const totalPages = Math.ceil(totalCount / limit);
+
+    const toggleOrder = () => setSortOrder(prev => (prev === 'desc' ? 'asc' : 'desc'));
 
     return (
         <div className="main-layout">
@@ -96,6 +109,7 @@ export default function Home() {
                 </header>
 
                 <section className="controls-bar">
+                    {/* Search */}
                     <div className="search-wrapper">
                         <Search className="search-icon" size={20} />
                         <input
@@ -108,6 +122,38 @@ export default function Home() {
                                 setPage(1);
                             }}
                         />
+                    </div>
+
+                    {/* Sort Controls */}
+                    <div className="sort-group">
+                        <span className="sort-label">
+                            <ArrowUpDown size={14} />
+                            Sort
+                        </span>
+                        <div className="sort-options">
+                            {SORT_OPTIONS.map(opt => (
+                                <button
+                                    key={opt.value}
+                                    className={`sort-btn${sortBy === opt.value ? ' sort-btn--active' : ''}`}
+                                    onClick={() => {
+                                        setSortBy(opt.value);
+                                        setPage(1);
+                                    }}
+                                >
+                                    {opt.label}
+                                </button>
+                            ))}
+                        </div>
+                        <button
+                            className="order-btn"
+                            onClick={() => { toggleOrder(); setPage(1); }}
+                            title={sortOrder === 'desc' ? 'Descending — click for Ascending' : 'Ascending — click for Descending'}
+                        >
+                            {sortOrder === 'desc'
+                                ? <><ArrowDown size={14} /> Desc</>
+                                : <><ArrowUp size={14} /> Asc</>
+                            }
+                        </button>
                     </div>
                 </section>
 

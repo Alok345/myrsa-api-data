@@ -128,11 +128,13 @@ body::after {
   gap: 1.5rem;
   margin-bottom: 3rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .search-wrapper {
   position: relative;
   flex: 1;
+  min-width: 200px;
 }
 
 .search-icon {
@@ -158,6 +160,87 @@ body::after {
   outline: none;
   border-color: var(--border-active);
   box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+/* Sort Controls */
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.5rem 0.75rem;
+  flex-shrink: 0;
+}
+
+.sort-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-right: 0.5rem;
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.sort-options {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sort-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+}
+
+.sort-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sort-btn--active {
+  background: var(--primary-glow);
+  border-color: var(--border-active);
+  color: var(--primary);
+}
+
+.order-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+  margin-left: 0.25rem;
+  white-space: nowrap;
+}
+
+.order-btn:hover {
+  border-color: var(--border-active);
+  color: var(--primary);
+  background: var(--primary-glow);
 }
 
 /* Story Grid */

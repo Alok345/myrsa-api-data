@@ -33,7 +33,7 @@ class HackerNewsService {
     return story;
   }
 
-  async getNewestStories(page = 1, limit = 20, searchTerm = '') {
+  async getNewestStories(page = 1, limit = 20, searchTerm = '', sortBy = 'time', sortOrder = 'desc') {
     const allIds = await this.getNewestStoryIds();
 
     const maxToFetch = 200;
@@ -53,7 +53,15 @@ class HackerNewsService {
       );
     }
 
-    // Pagination
+    // Apply sort
+    const sortFields = { score: 'score', time: 'time', comments: 'descendants' };
+    const field = sortFields[sortBy] || 'time';
+    stories.sort((a, b) => {
+      const valA = a[field] ?? 0;
+      const valB = b[field] ?? 0;
+      return sortOrder === 'asc' ? valA - valB : valB - valA;
+    });
+
     const totalCount = stories.length;
     const startIndex = (page - 1) * limit;
     const paginatedStories = stories.slice(startIndex, startIndex + limit);

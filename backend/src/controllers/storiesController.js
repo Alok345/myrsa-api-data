@@ -8,8 +8,10 @@ class StoriesController {
             const page = parseInt(req.query.page) || 1;
             const limit = parseInt(req.query.limit) || 20;
             const search = req.query.search || '';
+            const sortBy = req.query.sortBy || 'time';
+            const sortOrder = req.query.sortOrder || 'desc';
 
-            const result = await this.hackerNewsService.getNewestStories(page, limit, search);
+            const result = await this.hackerNewsService.getNewestStories(page, limit, search, sortBy, sortOrder);
             res.json(result);
         } catch (error) {
             console.error('Error fetching stories:', error);
